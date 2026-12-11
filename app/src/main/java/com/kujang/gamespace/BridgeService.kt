@@ -6,17 +6,22 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.util.Log
 import kotlin.concurrent.thread
 
 class BridgeService : Service() {
     @Volatile private var running = true
+    private lateinit var overlay: SidebarOverlay
+    private val handler = Handler(Looper.getMainLooper())
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
+        overlay = SidebarOverlay(this)
         createChannel()
         startForeground(1, notification("Starting…"))
     }
@@ -46,6 +51,9 @@ class BridgeService : Service() {
                     val inClonedSession = pkg != null && games.contains(pkg)
                     val inSystemSession = RootBridge.sessionPackage() != null
                     val inSession = inClonedSession || inSystemSession
+                    val sidebarOn = getSharedPreferences("gs", Context.MODE_PRIVATE)
+                        .getBoolean("sidebar_enabled", false)
+                    handler.post { if (sidebarOn && inSession) overlay.show() else overlay.hide() }
                     if (inSession != lastSession) {
                         if (inSession) {
                             RootBridge.writeKcal(275, 265)
@@ -67,6 +75,7 @@ class BridgeService : Service() {
 
     override fun onDestroy() {
         running = false
+        handler.post { overlay.hide() }
         RootBridge.writeKcal(255, 255)
         super.onDestroy()
     }

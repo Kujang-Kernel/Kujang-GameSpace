@@ -166,6 +166,47 @@
                 android:text="@string/remove_game" />
         </LinearLayout>
 
+        <Spinner
+            android:id="@+id/appSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/addGameFromSpinnerBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/add_game_spinner" />
+
+            <Button
+                android:id="@+id/addQuickBtn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/add_quick" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/sidebarBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/sidebar" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/sidebar_hint"
+            android:textSize="12sp" />
+
         <Button
             android:id="@+id/bridgeBtn"
             android:layout_width="match_parent"

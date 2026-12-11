@@ -6,6 +6,8 @@ import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.SeekBar
+import android.widget.Spinner
+import android.widget.ArrayAdapter
 import android.widget.TextView
 import android.widget.Toast
 import kotlin.concurrent.thread
@@ -56,6 +58,28 @@ class MainActivity : Activity() {
                 prefs.edit().putStringSet("games", games).apply()
                 Toast.makeText(this, "Added: $pkg", Toast.LENGTH_SHORT).show()
                 refreshGames()
+        val spinner = findViewById<Spinner>(R.id.appSpinner)
+        val pm = packageManager
+        val installed = pm.getInstalledApplications(0)
+            .filter { it.enabled && pm.getLaunchIntentForPackage(it.packageName) != null }
+            .map { it.packageName }
+            .sorted()
+        spinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, installed)
+        findViewById<Button>(R.id.addQuickBtn).setOnClickListener {
+            val pkg = spinner.selectedItem as? String ?: return@setOnClickListener
+            val q = prefs.getStringSet("quick_apps", emptySet())!!.toMutableSet()
+            q.add(pkg)
+            prefs.edit().putStringSet("quick_apps", q).apply()
+            Toast.makeText(this, "Quick: $pkg", Toast.LENGTH_SHORT).show()
+        }
+        findViewById<Button>(R.id.addGameFromSpinnerBtn).setOnClickListener {
+            val pkg = spinner.selectedItem as? String ?: return@setOnClickListener
+            val g = prefs.getStringSet("games", emptySet())!!.toMutableSet()
+            g.add(pkg)
+            prefs.edit().putStringSet("games", g).apply()
+            refreshGames()
+            Toast.makeText(this, "Game: $pkg", Toast.LENGTH_SHORT).show()
+        }
             } else Toast.makeText(this, "No foreground app", Toast.LENGTH_SHORT).show()
         }
         findViewById<Button>(R.id.removeGameBtn).setOnClickListener {

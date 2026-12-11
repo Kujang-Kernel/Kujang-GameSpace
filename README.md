@@ -9,6 +9,7 @@ A small, manually updatable Game Space companion app for Kujang kernels. Unlike 
 - **kprofiles** mode buttons: Battery (1), Balanced (2), Performance (3)
 - **Bridge mode**: replaces the KSU bridge module — foreground service polls the GameSpace prop and session file, then writes `kp_mode` and KCAL. Starts on boot if enabled.
 - **GameSpace clone**: three GameSpace-like modes (kp_mode + perf/touchboost props), add/remove current app to game list (auto KCAL when that app is foreground), and a **Quick Settings tile** to cycle modes
+- **In-game sidebar** — draggable overlay with 3 kprofiles buttons + cycle toggle, live saturation slider, and up to 4 quick-app launch buttons, shown only while a game from the list is in the foreground (requires "Display over other apps")
 - Root status check, KSU bridge module conflict warning, and "Check update" button
 - Manual APK install/update — versionCode increases per release
 

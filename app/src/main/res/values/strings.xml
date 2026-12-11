@@ -15,6 +15,10 @@
     <string name="add_game">Add current app</string>
     <string name="remove_game">Remove current app</string>
     <string name="games_empty">Game list: (empty)</string>
+    <string name="add_quick">Add quick app</string>
+    <string name="add_game_spinner">Add game</string>
+    <string name="sidebar">Enable in-game sidebar</string>
+    <string name="sidebar_hint">Overlay needs "Display over other apps" permission. It appears only when a game from the list is foreground.</string>
     <string name="bridge_on">Bridge: ON (tap to stop)</string>
     <string name="bridge_off">Bridge: OFF (tap to start)</string>
     <string name="bridge_hint">Bridge mode: polls GameSpace prop + session and writes kp_mode / KCAL. Uninstall the KSU bridge module first.</string>
