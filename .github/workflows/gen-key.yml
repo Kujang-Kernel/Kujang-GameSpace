@@ -1,0 +1,21 @@
+name: Generate signing key (one-off)
+on:
+  workflow_dispatch:
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Generate keystore
+        run: |
+          keytool -genkeypair -v -keystore kujang-release.jks -storetype JKS \
+            -keyalg RSA -keysize 2048 -validity 10000 -alias kujang \
+            -storepass kujang123 -keypass kujang123 \
+            -dname "CN=Kujang, OU=Kujang, O=Kujang, L=NA, S=NA, C=ID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signing-key
+          path: kujang-release.jks
