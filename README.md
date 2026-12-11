@@ -7,7 +7,8 @@ A small, manually updatable Game Space companion app for Kujang kernels. Unlike 
 - **Saturation / value sliders** for KCAL (`kcal_sat`, `kcal_val`), range 0–512, neutral 255
 - Apply / reset / read from kernel
 - **kprofiles** mode buttons: Battery (1), Balanced (2), Performance (3)
-- Root status check and "Check update" button
+- **Bridge mode**: replaces the KSU bridge module — foreground service polls the GameSpace prop and session file, then writes `kp_mode` and KCAL. Starts on boot if enabled.
+- Root status check, KSU bridge module conflict warning, and "Check update" button
 - Manual APK install/update — versionCode increases per release
 
 ## Requirements

@@ -6,6 +6,8 @@ import java.io.InputStreamReader
 object RootBridge {
     private const val KCAL = "/sys/devices/platform/kcal_ctrl.0"
     private const val KP_MODE = "/sys/kernel/kprofiles/kp_mode"
+    private const val SESSION = "/data/data/io.chaldeaprjkt.gamespace/shared_prefs/persisted_session.xml"
+    private const val PROP = "persist.sys.power_mode_perf"
 
     fun isRoot(): Boolean = run("id").contains("uid=0")
 
@@ -22,7 +24,25 @@ object RootBridge {
 
     fun setProfile(mode: Int): String = run("echo $mode > $KP_MODE")
 
-    private fun run(command: String): String {
+    fun readProp(): String = run("getprop $PROP").trim().ifBlank { "0" }
+
+    fun setProp(value: String): String = run("setprop $PROP $value")
+
+    fun sessionPackage(): String? {
+        val xml = run("cat $SESSION 2>/dev/null")
+        val m = Regex("name=\"packageName\"\\s+value=\"([^\"]+)\"").find(xml)
+            ?: Regex("value=\"([^\"]+)\"\\s+name=\"packageName\"").find(xml)
+        return m?.groupValues?.get(1)?.takeIf { it.isNotBlank() }
+    }
+
+    fun bridgeModuleInstalled(): Boolean =
+        run("test -d /data/adb/modules/kujang_gs_kp_bridge && echo yes").trim() == "yes"
+
+    fun appendLog(line: String) {
+        run("echo '$line' >> /data/user/0/com.kujang.gamespace/files/bridge.log")
+    }
+
+    internal fun run(command: String): String {
         return try {
             val process = Runtime.getRuntime().exec(arrayOf("su", "-c", command))
             val reader = BufferedReader(InputStreamReader(process.inputStream))

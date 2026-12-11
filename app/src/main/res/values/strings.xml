@@ -12,5 +12,8 @@
     <string name="balanced">Balanced</string>
     <string name="performance">Performance</string>
     <string name="update">Check update</string>
+    <string name="bridge_on">Bridge: ON (tap to stop)</string>
+    <string name="bridge_off">Bridge: OFF (tap to start)</string>
+    <string name="bridge_hint">Bridge mode: polls GameSpace prop + session and writes kp_mode / KCAL. Uninstall the KSU bridge module first.</string>
     <string name="hint">Requires root granted via KernelSU. Values 0–512, neutral 255.</string>
 </resources>
