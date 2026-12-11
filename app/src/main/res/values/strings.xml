@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kujang Game Space</string>
+    <string name="root_status">Root: checking…</string>
+    <string name="sat_label">Saturation</string>
+    <string name="val_label">Value</string>
+    <string name="apply">Apply KCAL</string>
+    <string name="reset">Reset 255 / 255</string>
+    <string name="read">Read from kernel</string>
+    <string name="profile_title">kprofiles mode</string>
+    <string name="battery">Battery</string>
+    <string name="balanced">Balanced</string>
+    <string name="performance">Performance</string>
+    <string name="update">Check update</string>
+    <string name="hint">Requires root granted via KernelSU. Values 0–512, neutral 255.</string>
+</resources>
