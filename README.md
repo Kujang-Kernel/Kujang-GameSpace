@@ -25,7 +25,7 @@ Local build: `./gradlew assembleRelease`.
 
 ## Notes
 
-- The APK uses the **debug signing config** for now. To keep manual updates working, install every update with the same key.
+- The APK is signed with a **committed release key** (`app/kujang-release.jks`), so every CI build has the same signature. Manual updates will install over the previous version.
 - This app does not replace the ROM's system Game Space. It complements the existing KSU bridge module (`Kujang-GS-KProfiles-Bridge`) by giving direct slider control.
 - SourceForge uploads, if any, are manual.
 
