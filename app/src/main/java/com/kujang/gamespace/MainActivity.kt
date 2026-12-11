@@ -45,9 +45,30 @@ class MainActivity : Activity() {
                 Pair("sat=$s val=$v", null)
             }
         }
-        findViewById<Button>(R.id.batteryBtn).setOnClickListener { manual { RootBridge.setProfile(1) } }
-        findViewById<Button>(R.id.balancedBtn).setOnClickListener { manual { RootBridge.setProfile(2) } }
-        findViewById<Button>(R.id.perfBtn).setOnClickListener { manual { RootBridge.setProfile(3) } }
+        findViewById<Button>(R.id.batteryBtn).setOnClickListener { selectMode(1) }
+        findViewById<Button>(R.id.balancedBtn).setOnClickListener { selectMode(2) }
+        findViewById<Button>(R.id.perfBtn).setOnClickListener { selectMode(3) }
+        findViewById<Button>(R.id.addGameBtn).setOnClickListener {
+            val pkg = RootBridge.currentApp()
+            if (pkg != null) {
+                val games = prefs.getStringSet("games", emptySet())!!.toMutableSet()
+                games.add(pkg)
+                prefs.edit().putStringSet("games", games).apply()
+                Toast.makeText(this, "Added: $pkg", Toast.LENGTH_SHORT).show()
+                refreshGames()
+            } else Toast.makeText(this, "No foreground app", Toast.LENGTH_SHORT).show()
+        }
+        findViewById<Button>(R.id.removeGameBtn).setOnClickListener {
+            val pkg = RootBridge.currentApp()
+            if (pkg != null) {
+                val games = prefs.getStringSet("games", emptySet())!!.toMutableSet()
+                games.remove(pkg)
+                prefs.edit().putStringSet("games", games).apply()
+                Toast.makeText(this, "Removed: $pkg", Toast.LENGTH_SHORT).show()
+                refreshGames()
+            } else Toast.makeText(this, "No foreground app", Toast.LENGTH_SHORT).show()
+        }
+        refreshGames()
         findViewById<Button>(R.id.updateBtn).setOnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Kujang-Kernel/Kujang-GameSpace/releases")))
         }
@@ -73,6 +94,17 @@ class MainActivity : Activity() {
                 bridgeBtn.text = getString(if (prefs.getBoolean("bridge_enabled", false)) R.string.bridge_on else R.string.bridge_off)
             }
         }
+    }
+
+    private fun selectMode(mode: Int) {
+        prefs.edit().putInt("mode", mode).apply()
+        manual { RootBridge.setMode(mode) }
+    }
+
+    private fun refreshGames() {
+        val games = prefs.getStringSet("games", emptySet()) ?: emptySet()
+        findViewById<TextView>(R.id.gamesText).text =
+            if (games.isEmpty()) "Game list: (empty)" else "Games: " + games.joinToString(", ")
     }
 
     private fun simpleListener(onChange: (Int) -> Unit) = object : SeekBar.OnSeekBarChangeListener {

@@ -4,6 +4,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.os.IBinder
 import android.util.Log
@@ -28,7 +29,9 @@ class BridgeService : Service() {
         running = true
         thread {
             var lastProp = ""
-            var lastSession = ""
+            var lastSession = false
+            val games = getSharedPreferences("gs", Context.MODE_PRIVATE)
+                .getStringSet("games", emptySet()) ?: emptySet()
             while (running) {
                 try {
                     val prop = RootBridge.readProp()
@@ -39,9 +42,11 @@ class BridgeService : Service() {
                         lastProp = prop
                     }
 
-                    val pkg = RootBridge.sessionPackage()
-                    val inSession = pkg != null
-                    if (inSession != lastSession.toBoolean()) {
+                    val pkg = RootBridge.currentApp()
+                    val inClonedSession = pkg != null && games.contains(pkg)
+                    val inSystemSession = RootBridge.sessionPackage() != null
+                    val inSession = inClonedSession || inSystemSession
+                    if (inSession != lastSession) {
                         if (inSession) {
                             RootBridge.writeKcal(275, 265)
                             RootBridge.appendLog("KCAL ON session=$pkg")
@@ -49,7 +54,7 @@ class BridgeService : Service() {
                             RootBridge.writeKcal(255, 255)
                             RootBridge.appendLog("KCAL OFF")
                         }
-                        lastSession = inSession.toString()
+                        lastSession = inSession
                     }
                 } catch (e: Exception) {
                     Log.e("KujangBridge", "poll", e)
@@ -68,8 +73,9 @@ class BridgeService : Service() {
 
     private fun createChannel() {
         val m = getSystemService(NotificationManager::class.java)
-        val ch = NotificationChannel(CHANNEL, "Kujang GameSpace Bridge", NotificationManager.IMPORTANCE_LOW)
-        m.createNotificationChannel(ch)
+        m.createNotificationChannel(
+            NotificationChannel(CHANNEL, "Kujang GameSpace Bridge", NotificationManager.IMPORTANCE_LOW)
+        )
     }
 
     private fun notification(text: String): Notification =

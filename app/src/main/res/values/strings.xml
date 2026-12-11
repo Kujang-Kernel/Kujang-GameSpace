@@ -12,6 +12,9 @@
     <string name="balanced">Balanced</string>
     <string name="performance">Performance</string>
     <string name="update">Check update</string>
+    <string name="add_game">Add current app</string>
+    <string name="remove_game">Remove current app</string>
+    <string name="games_empty">Game list: (empty)</string>
     <string name="bridge_on">Bridge: ON (tap to stop)</string>
     <string name="bridge_off">Bridge: OFF (tap to start)</string>
     <string name="bridge_hint">Bridge mode: polls GameSpace prop + session and writes kp_mode / KCAL. Uninstall the KSU bridge module first.</string>
